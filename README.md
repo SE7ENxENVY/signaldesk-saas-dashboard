@@ -2,6 +2,11 @@
 
 SignalDesk is a responsive analytics workspace for product and delivery teams. It brings revenue, traffic, conversion and project health into one dashboard, with a grounded assistant and local semantic project search.
 
+## Live project and source
+
+- [Open SignalDesk](https://signaldesk-analytics-workspace.greybook1024.chatgpt.site/)
+- [GitHub repository](https://github.com/SE7ENxENVY/signaldesk-saas-dashboard)
+
 ## Features
 
 - Overview with date ranges, KPI comparisons, interactive revenue and visitor charts, and an actionable workspace brief

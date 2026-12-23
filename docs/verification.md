@@ -16,6 +16,12 @@
 
 The OpenAI streaming adapter was tested against a mocked provider response. A live provider request requires an OPENAI_API_KEY. The local semantic model was tested with its actual model files.
 
+## Hosted verification
+
+The public deployment was checked in a browser and through its API. Guest session creation, dashboard data, assistant responses, administrator sign-in and local semantic search all succeeded. The initial administrator check failed with the original PBKDF2 iteration count. The configuration was adjusted for the hosted runtime and the sign-in check then passed.
+
+GitHub Actions quality checks passed. The optional Cloudflare deployment workflow was skipped because the public deployment uses Sites.
+
 ## Screenshots
 
 - [Desktop overview](screenshots/overview-desktop.png)
