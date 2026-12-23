@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.sqlite*
+*.db*
+.dev.vars
+.wrangler/
+*.log
+*.tsbuildinfo
+.data/
+.local-credentials.txt
