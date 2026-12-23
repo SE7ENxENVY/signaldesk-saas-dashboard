@@ -68,4 +68,4 @@ if (dev) server.on("upgrade", (req, socket, head) => {
   });
   upstream.on("error", () => socket.destroy());
 });
-server.listen(Number(process.env.PORT ?? 3000), "0.0.0.0", () => console.log("SignalDesk listening on http://localhost:" + (process.env.PORT ?? 3000)));
+server.listen(Number(process.env.PORT ?? 3000), process.env.HOST ?? "127.0.0.1", () => console.log("SignalDesk listening on http://localhost:" + (process.env.PORT ?? 3000)));

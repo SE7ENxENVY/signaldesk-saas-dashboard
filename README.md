@@ -37,7 +37,7 @@ pnpm build
 pnpm start
 ~~~
 
-The local server uses SQLite in `.data/signaldesk.sqlite`. Set `DATABASE_PATH` to use a different persistent file. Set `PORT` to change the server port. Node 24 includes the SQLite module used by the local server.
+The local server uses SQLite in `.data/signaldesk.sqlite`. Set `DATABASE_PATH` to use a different persistent file. Set `PORT` to change the server port. Set `HOST=0.0.0.0` when deploying behind a hosting proxy. The local default is `127.0.0.1`. Node 24 includes the SQLite module used by the local server.
 
 ## Architecture
 
