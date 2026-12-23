@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalDesk project walkthrough</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#102f27;color:#e5f2e9;font:18px/1.55 system-ui,sans-serif}
+    main{max-width:1200px;margin:auto;padding:40px}.slide{display:none;min-height:75vh;padding:38px;background:#173b30;border:1px solid #365347;border-radius:22px}
+    .slide.active{display:block}.kicker{color:#9ae5b9;font-size:13px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+    h1,h2{line-height:1.12;letter-spacing:-.05em;margin:12px 0 18px;color:white}h1{font-size:clamp(44px,7vw,88px)}h2{font-size:clamp(30px,5vw,60px)}
+    p,li{max-width:850px;color:#cde2d3}li{margin:10px 0}img{width:100%;max-height:59vh;object-fit:contain;object-position:top left;border-radius:12px;background:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+    .box{border:1px solid #52745d;border-radius:13px;padding:16px;background:#204838}.box strong{color:#bcebc3}
+    nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}button{border:0;border-radius:10px;background:#bcebc3;color:#12372e;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.45}button:focus-visible{outline:3px solid white}
+    @media(max-width:600px){main{padding:12px}.slide{padding:18px}body{font-size:15px}}
+    @media print{body{background:white;color:#182c26}.slide{display:block!important;break-after:page;color:#182c26;background:white;min-height:0}h1,h2,p,li,.kicker{color:#182c26}nav{display:none}}
+  </style>
+</head>
+<body><main>
+  <section class="slide active"><div class="kicker">Project presentation</div><h1>SignalDesk Analytics</h1><p>An AI assisted SaaS workspace for product performance and project delivery.</p><div class="grid"><div class="box"><strong>Audience</strong><br>Product and delivery leads</div><div class="box"><strong>Purpose</strong><br>Understand trends and act on project risk</div><div class="box"><strong>Stack</strong><br>Next.js, React, TypeScript, Tailwind</div></div></section>
+  <section class="slide"><div class="kicker">Dashboard</div><h2>One view of performance</h2><img src="screenshots/overview-desktop.png" alt="SignalDesk desktop dashboard"><p>Change the reporting window, switch chart metrics, export CSV and open project details.</p></section>
+  <section class="slide"><div class="kicker">Responsive design</div><h2>Designed for smaller screens</h2><div class="grid"><div><img src="screenshots/overview-mobile.png" alt="Mobile dashboard"></div><div><p>Navigation becomes a drawer. Metrics use two columns and project rows stack for narrow screens.</p><p>Shared colors, spacing, typography and accessible controls keep the experience consistent.</p></div></div></section>
+  <section class="slide"><div class="kicker">Architecture</div><h2>Shared API, two runtimes</h2><div class="grid"><div class="box"><strong>Browser</strong><br>Next.js pages and React controls</div><div class="box"><strong>API</strong><br>Validated requests and signed sessions</div><div class="box"><strong>Storage</strong><br>SQLite locally, D1 on the hosted Worker</div></div><p>Every protected record query is scoped to the session owner. The same TypeScript handler runs in both environments.</p></section>
+  <section class="slide"><div class="kicker">AI integration</div><h2>Grounded workspace assistance</h2><ul><li>OpenAI Responses API streams answers when a server key is configured.</li><li>Without a key, the assistant provides labeled workspace insights.</li><li>Semantic search uses a quantized MiniLM model in a browser worker after activation.</li></ul></section>
+  <section class="slide"><div class="kicker">Quality</div><h2>Verification and review</h2><ul><li>Vitest covers analytics, API authorization and reusable controls.</li><li>Playwright covers navigation, project lifecycle, reports, sign in and mobile layout.</li><li>Production builds and type checking run in the quality workflow.</li></ul><p>See the verification report for actual results and limitations.</p></section>
+  <section class="slide"><div class="kicker">Demonstration</div><h2>Explore the workspace</h2><ol><li>Change the date range and chart metric.</li><li>Open Projects, filter by status and create a project.</li><li>Ask the assistant which projects need attention.</li><li>Export a report and review account settings.</li></ol></section>
+  <nav aria-label="Presentation controls"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></nav>
+</main>
+<script>
+  const slides=[...document.querySelectorAll(".slide")];let index=0;
+  function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle("active",i===index));document.getElementById("count").textContent=(index+1)+" / "+slides.length;document.getElementById("prev").disabled=index===0;document.getElementById("next").disabled=index===slides.length-1}
+  document.getElementById("prev").onclick=()=>show(index-1);document.getElementById("next").onclick=()=>show(index+1);
+  document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(index+1);if(e.key==="ArrowLeft")show(index-1)});show(0);
+</script></body></html>

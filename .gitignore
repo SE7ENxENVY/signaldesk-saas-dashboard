@@ -11,6 +11,7 @@ test-results/
 *.db*
 .dev.vars
 .wrangler/
+.wrangler-ci.toml
 *.log
 *.tsbuildinfo
 .data/
